@@ -7,9 +7,10 @@ from pathlib import Path
 
 def download(path):
 
-    path = Path()
+    path = Path(path)
     if path.exists():
         df = pd.read_csv(path)
+        print("Dataset downloaded !")
         return pd.read_csv(path)
 
     file_path = "tweet_emotions.csv"
