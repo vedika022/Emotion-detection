@@ -4,13 +4,13 @@ import pandas as pd
 
 def clean(df) :
 
-    # decode html
+       # decode html
     df['content'] = df['content'].apply(html.unescape)
 
     df['content'] = df['content'].str.replace("’", "'", regex=False)
-    df['content'] = df['content'].replace("<3", " love ")
-    df['content'] = df['content'].replace(":)", " smile ")
-    df['content'] = df['content'].replace(":(", " sad ")
+    df['content'] = df['content'].str.replace("<3", " love ", regex=False)
+    df['content'] = df['content'].str.replace(":)", " smile ", regex=False)
+    df['content'] = df['content'].str.replace(":(", " sad ", regex=False)
 
     # replace urls with a tocken 
     df['content'] = df['content'].str.replace(r'https?://\S+|www\.\S+',' URL ',regex=True)

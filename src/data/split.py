@@ -1,8 +1,9 @@
 from sklearn.model_selection import GroupShuffleSplit
+from src.features.labels import merge_labels
 from src.features.preprocess import handle_conflicts
 
-def split(df) :
-
+def split(df):
+    df = merge_labels(df)
 
     # Split while keeping identical texts in the same set
     splitter = GroupShuffleSplit(
