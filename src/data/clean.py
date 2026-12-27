@@ -20,6 +20,12 @@ def clean(df) :
     # whitespace
     df['content'] = df['content'].str.replace(r'\s+',' ',regex=True).str.strip()
 
+    # Find the most frequent label for each text
+    majority_labels = (df.groupby("content")["sentiment"].agg(lambda x: x.value_counts().index[0]))
+
+    # Replace conflicting labels with majority labels
+    df["sentiment"] = df["content"].map(majority_labels)
+
     print("Data Cleaned !")
 
     return df 
