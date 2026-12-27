@@ -6,4 +6,5 @@ def get_tfidf():
         strip_accents=None,
         lowercase=False,
         preprocessor=None,
+        ngram_range=(1,2)
     )
