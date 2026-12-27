@@ -22,7 +22,7 @@ def clean(df) :
     df['content'] = df['content'].str.replace(r'\s+',' ',regex=True).str.strip()
 
 
-    df.to_csv('data/cleaned.csv',index = False)
+    # df.to_csv('data/cleaned.csv',index = False)
 
     print("Data Cleaned !")
 
