@@ -1,12 +1,13 @@
 import re
 import html
+import pandas as pd
 
 def clean(df) :
 
     # decode html
     df['content'] = df['content'].apply(html.unescape)
 
-    df['content'] = html.unescape(str(df['content'])).replace("’", "'")
+    df['content'] = df['content'].str.replace("’", "'", regex=False)
     df['content'] = df['content'].replace("<3", " love ")
     df['content'] = df['content'].replace(":)", " smile ")
     df['content'] = df['content'].replace(":(", " sad ")
@@ -20,11 +21,8 @@ def clean(df) :
     # whitespace
     df['content'] = df['content'].str.replace(r'\s+',' ',regex=True).str.strip()
 
-    # Find the most frequent label for each text
-    majority_labels = (df.groupby("content")["sentiment"].agg(lambda x: x.value_counts().index[0]))
 
-    # Replace conflicting labels with majority labels
-    df["sentiment"] = df["content"].map(majority_labels)
+    df.to_csv('data/cleaned.csv',index = False)
 
     print("Data Cleaned !")
 
