@@ -1,4 +1,5 @@
 from sklearn.feature_extraction.text import TfidfVectorizer
+from src.features.preprocess import tokenizer_porter
 
 def get_tfidf():
         
@@ -6,5 +7,6 @@ def get_tfidf():
         strip_accents=None,
         lowercase=False,
         preprocessor=None,
-        ngram_range=(1,2)
+        ngram_range=(1,2),
+        tokenizer=tokenizer_porter
     )
