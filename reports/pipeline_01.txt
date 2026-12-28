@@ -1,0 +1,40 @@
+Dataset downloaded !
+Data Cleaned !
+Data splitting done !
+Fitting 3 folds for each of 6 candidates, totalling 18 fits
+[CV] END .............clf__C=0.1, clf__class_weight=balanced; total time=  10.0s
+[CV] END .............clf__C=0.1, clf__class_weight=balanced; total time=   9.1s
+[CV] END .............clf__C=0.1, clf__class_weight=balanced; total time=   8.8s
+[CV] END .................clf__C=0.1, clf__class_weight=None; total time=   8.8s
+[CV] END .................clf__C=0.1, clf__class_weight=None; total time=  10.3s
+[CV] END .................clf__C=0.1, clf__class_weight=None; total time=   8.6s
+[CV] END .............clf__C=0.3, clf__class_weight=balanced; total time=  10.1s
+[CV] END .............clf__C=0.3, clf__class_weight=balanced; total time=  10.9s
+[CV] END .............clf__C=0.3, clf__class_weight=balanced; total time=  11.1s
+[CV] END .................clf__C=0.3, clf__class_weight=None; total time=  11.9s
+[CV] END .................clf__C=0.3, clf__class_weight=None; total time=  10.9s
+[CV] END .................clf__C=0.3, clf__class_weight=None; total time=  11.8s
+[CV] END ...............clf__C=1, clf__class_weight=balanced; total time=  14.9s
+[CV] END ...............clf__C=1, clf__class_weight=balanced; total time=  14.5s
+[CV] END ...............clf__C=1, clf__class_weight=balanced; total time=  16.9s
+[CV] END ...................clf__C=1, clf__class_weight=None; total time=  14.0s
+[CV] END ...................clf__C=1, clf__class_weight=None; total time=  15.0s
+[CV] END ...................clf__C=1, clf__class_weight=None; total time=  18.0s
+Best parameters: {'clf__C': 0.3, 'clf__class_weight': 'balanced'}
+Best CV macro F1: 0.458
+              precision    recall  f1-score   support
+
+       anger       0.22      0.42      0.29       278
+         joy       0.51      0.48      0.50      1853
+        love       0.42      0.52      0.47       723
+     neutral       0.49      0.50      0.50      1929
+     sadness       0.63      0.54      0.58      2755
+
+    accuracy                           0.51      7538
+   macro avg       0.45      0.49      0.47      7538
+weighted avg       0.53      0.51      0.52      7538
+
+Macro F1: 0.466
+Balanced accuracy: 0.495
+MCC: 0.347
+Model saved !
