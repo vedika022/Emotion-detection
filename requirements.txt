@@ -1,0 +1,7 @@
+joblib
+kagglehub
+nltk
+pandas
+scikit-learn
+streamlit
+xgboost

@@ -3,18 +3,7 @@
 [Emotion Detection from Text](https://www.kaggle.com/datasets/pashupatigupta/emotion-detection-from-text) (Kaggle).
 The original labels are merged into 5 classes and "surprise" is dropped.
 
-#### Approach
-- Cleaning: decode HTML, map a few emoticons to words, replace links and @mentions with tokens.
-- Split: 80/20, with identical tweets kept on the same side. Conflicting labels are resolved by majority in the training set only.
-- Features: TF-IDF on words, word pairs and character n-grams.
-- Models tried: Decision Tree, Random Forest, Logistic Regression, XGBoost.
-
-#### Results (test set)
-| Model | Macro F1 | Balanced accuracy | MCC |
-|---|---|---|---|
-| Logistic Regression (final) | 0.466 | 0.495 | 0.347 |
-| XGBoost | 0.429 | 0.411 | 0.324 |
-
 ## Run
+    python -m pip install -r requirements.txt
     python pipeline.py
     streamlit run app.py
