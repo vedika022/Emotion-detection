@@ -6,21 +6,29 @@ import streamlit as st
 
 from src.data.clean import clean
 
-MODEL_PATH = Path(__file__).parent / "models" / "emotion_model.joblib"
+MODEL_PATH_lr = Path(__file__).parent / "models" / "emotion_model_lr.joblib"
+MODEL_PATH_xgb = Path(__file__).parent / "models" / "emotion_model_xgb.joblib"
 
+st.title("Emotion detector")
+
+
+
+text = st.text_area("Type a tweet or a short sentence", max_chars=280)
+
+model_choice = st.radio("which model?", ["Logistic Regression", "XG Boost"], horizontal=True)
+
+if model_choice == "Logistic Regression" : 
+    MODEL_PATH =   MODEL_PATH_lr
+else :
+    MODEL_PATH = MODEL_PATH_xgb
 
 @st.cache_resource
 def load_model():
     return joblib.load(MODEL_PATH)
 
-
-st.title("Emotion detector")
-
 if not MODEL_PATH.exists():
     st.error("No saved model found. Run `python pipeline.py` first.")
     st.stop()
-
-text = st.text_area("Type a tweet or a short sentence", max_chars=280)
 
 if st.button("Detect emotion", type="primary"):
     if not text.strip():
@@ -36,3 +44,4 @@ if st.button("Detect emotion", type="primary"):
         st.subheader(f"Prediction: {probs.index[0]}")
         st.bar_chart(probs)
         st.caption("Scores are model estimates and can be wrong.")
+        st.write(f"Model used : {model_choice}")
