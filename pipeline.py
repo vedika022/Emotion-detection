@@ -22,14 +22,32 @@ le = LabelEncoder()
 y_train_enc = le.fit_transform(y_train)
 y_test_enc = le.transform(y_test)
 
+# Choose model 
+models = ["Logistic_Regression", "XG_boost"]
+try :
+    num = input("Choose model : \nLogistic Regression : 0\nXG Boost : 1\nEnter chosen number :")
+    num = num.strip()
+    if num == "0" or num == "1":
+        print("Selected model : ",models[int(num)])
+    else:
+        print("Invalid input")
+        exit()
+
+except ValueError:
+    print("Please enter a valid integer.")
+    exit()
+
 # train and tune
-model = train(X_train, y_train_enc)
+model = train(X_train, y_train_enc, num)
 
 # final evaluation on the test set
 evaluate(model, X_test, y_test_enc)
 
 # save
+path = "models/"+models[int(num)]+".joblib"
 Path("models").mkdir(exist_ok=True)
-joblib.dump(model, "models/emotion_model_xgb.joblib")
+joblib.dump(model, path)
+joblib.dump(le, "models/label_encoder.joblib")
 print("Model saved !")
+
 
